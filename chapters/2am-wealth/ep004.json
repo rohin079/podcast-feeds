@@ -1,0 +1,41 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 19.18,
+      "title": "The Shoebox"
+    },
+    {
+      "startTime": 113.72,
+      "title": "The Third Night"
+    },
+    {
+      "startTime": 187.65,
+      "title": "Breathing, Bleeding, Broken"
+    },
+    {
+      "startTime": 248.75,
+      "title": "Sunday Mail"
+    },
+    {
+      "startTime": 332.45,
+      "title": "Age 36: The Market Falls"
+    },
+    {
+      "startTime": 420.65,
+      "title": "The White Envelope"
+    },
+    {
+      "startTime": 459.69,
+      "title": "Pay It Off or Invest?"
+    },
+    {
+      "startTime": 586.11,
+      "title": "Open One"
+    }
+  ]
+}

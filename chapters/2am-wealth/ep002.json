@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 19.74,
+      "title": "Age 34: Too Late?"
+    },
+    {
+      "startTime": 76.36,
+      "title": "Age 34: The First Paycheck"
+    },
+    {
+      "startTime": 122.94,
+      "title": "The Invisible Climb"
+    },
+    {
+      "startTime": 164.71,
+      "title": "Age 43: Red Screen Night"
+    },
+    {
+      "startTime": 202.88,
+      "title": "The Hidden Car Payment"
+    },
+    {
+      "startTime": 236.86,
+      "title": "What Freedom Actually Buys"
+    }
+  ]
+}

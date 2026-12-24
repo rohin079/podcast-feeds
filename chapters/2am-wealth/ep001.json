@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 20.99,
+      "title": "1:14 AM in the Garage"
+    },
+    {
+      "startTime": 64.17,
+      "title": "Age 24: The First Paycheck"
+    },
+    {
+      "startTime": 110.42,
+      "title": "The Invisible Climb"
+    },
+    {
+      "startTime": 154.62,
+      "title": "Age 34: Red Screen Night"
+    },
+    {
+      "startTime": 194.93,
+      "title": "The Hidden Car Payment"
+    },
+    {
+      "startTime": 229.5,
+      "title": "What Freedom Actually Buys"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.46,
+      "title": "The First One"
+    },
+    {
+      "startTime": 52.72,
+      "title": "The Rule"
+    },
+    {
+      "startTime": 102.89,
+      "title": "Doubling"
+    },
+    {
+      "startTime": 140.82,
+      "title": "Forty Before Lunch"
+    },
+    {
+      "startTime": 220.99,
+      "title": "The Problem"
+    },
+    {
+      "startTime": 275.9,
+      "title": "The Telephone"
+    },
+    {
+      "startTime": 303.7,
+      "title": "The Garage"
+    },
+    {
+      "startTime": 391.88,
+      "title": "How Many Were Mine"
+    },
+    {
+      "startTime": 430.94,
+      "title": "The Last One"
+    }
+  ]
+}

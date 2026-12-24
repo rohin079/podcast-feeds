@@ -28,15 +28,25 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - id: release
-        run: python3 release.py
-      - name: Save release times
+      - run: |
+          if grep -q cover_from_youtube catalog/*.json; then
+            sudo apt-get install -y -qq fonts-dejavu-core > /dev/null
+            python3 -m pip install --quiet --break-system-packages pillow
+          fi
+      - name: Release what is public on YouTube
+        id: release
         run: |
-          git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Release episodes now public on YouTube"
-          git push
+          # new-episodes.yml can push first, so start again from its version when it does.
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 release.py
+            git diff --quiet && exit 0
+            git commit -qam "Release episodes now public on YouTube"
+            git push -q && exit 0
+          done
+          exit 1
       - if: steps.release.outputs.build == 'true' || github.event_name != 'schedule'
         run: python3 build_site.py
       - if: steps.release.outputs.build == 'true' || github.event_name != 'schedule'

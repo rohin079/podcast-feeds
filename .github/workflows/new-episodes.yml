@@ -1,0 +1,107 @@
+name: Build new episodes
+
+# Looks for new YouTube episodes, builds the podcast version and adds it to the catalog.
+# publish.yml releases it once the video is public.
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+    # Just after the 9 AM US Eastern slot, for a video that was never recorded as uploaded.
+    - cron: "19 13,14 * * *"
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: "Episode id to test-build without publishing, such as 2am-ep16"
+        required: false
+
+permissions:
+  contents: write # catalog and audio releases
+  actions: write # start publish.yml
+  issues: write # the failure notice
+
+concurrency:
+  group: new-episodes
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: feeds
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: rohin079/podcast-feeds-studio
+          ssh-key: ${{ secrets.STUDIO_READ_KEY }}
+          path: studio
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: rohin079/2am-wealth-studio
+          ssh-key: ${{ secrets.YOUTUBE_READ_KEY }}
+          path: youtube
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/speech.py
+            /episodes/*/episode.json
+            /public/episodes/*/scene_01_hook.png
+            /pilots/what-if/episodes/*.json
+            /pilots/what-if/uploads/whatif-*.json
+
+      - name: Look for new episodes
+        id: check
+        run: |
+          set -o pipefail
+          python3 -c "import requests" 2>/dev/null || python3 -m pip install --quiet --break-system-packages requests
+          python3 studio/scripts/publish_new_episodes.py --youtube-repo youtube --feed-repo feeds --check 2>&1 | tee "$RUNNER_TEMP/run.log"
+
+      - if: (steps.check.outputs.new == 'true' || inputs.trial)
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - if: (steps.check.outputs.new == 'true' || inputs.trial)
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-en
+      - name: Build and queue
+        if: (steps.check.outputs.new == 'true' || inputs.trial)
+        env:
+          Github_token: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+          TRIAL: ${{ inputs.trial }}
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install --quiet edge-tts faster-whisper mutagen pillow soundfile numpy requests
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          status=0
+          python studio/scripts/publish_new_episodes.py --youtube-repo youtube --feed-repo feeds ${TRIAL:+--trial "$TRIAL"} 2>&1 | tee "$RUNNER_TEMP/run.log" || status=$?
+          # A push made with the workflow token starts no other workflow, so start it here.
+          [ -n "$TRIAL" ] || gh workflow run publish.yml --repo "$GITHUB_REPOSITORY"
+          exit $status
+
+      - name: Tell Rohin
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="A podcast episode needs a look"
+          # One open notice is enough: the check runs every two hours.
+          [ -n "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ] && exit 0
+          {
+            echo "@$GITHUB_REPOSITORY_OWNER the last lines of [this run]($RUN_URL):"
+            echo
+            echo '```'
+            tail -n 20 "$RUNNER_TEMP/run.log" 2>/dev/null || echo "It stopped before the check started."
+            echo '```'
+            echo "It tries again every two hours. Close this once it is sorted."
+          } > "$RUNNER_TEMP/notice.md"
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/notice.md" --assignee "$GITHUB_REPOSITORY_OWNER"

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import urllib.error
@@ -25,6 +26,24 @@ def is_public(video_id: str) -> bool:
         return False
 
 
+def draw_cover(show: dict, episode: dict) -> bool:
+    """Swap the stand-in show cover for the video's own thumbnail, which YouTube only serves once it is public."""
+    from PIL import Image
+
+    from cover_art import add_show_mark, fit_square
+
+    url = f"https://i.ytimg.com/vi/{episode['youtube_id']}/maxresdefault.jpg"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r, Image.open(io.BytesIO(r.read())) as img:
+            art = add_show_mark(fit_square(img.convert("RGB")), show["title"], show["accent"])
+    except (urllib.error.URLError, TimeoutError) as exc:
+        print(f"{episode['id']} keeps the show cover for now ({exc})")
+        return False
+    art.save(ROOT / "art" / show["slug"] / f"{episode['id']}.jpg", quality=90, optimize=True)
+    del episode["cover_from_youtube"]
+    return True
+
+
 def release(catalog: dict, now: datetime, public: Callable[[str], bool] = is_public) -> list[str]:
     waiting = sorted((e for e in catalog["episodes"] if not e["publish_at"]), key=lambda e: e["number"])
     ready = [e for e in waiting if public(e["youtube_id"])]
@@ -46,10 +65,12 @@ def main() -> None:
     for path in sorted((ROOT / "catalog").glob("*.json")):
         catalog = json.loads(path.read_text(encoding="utf-8"))
         released = release(catalog, now)
-        if released:
+        waiting = [e for e in catalog["episodes"] if e.get("cover_from_youtube") and e["publish_at"]]
+        drawn = [e for e in waiting if draw_cover(catalog["show"], e)]
+        if released or drawn:
             path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print(f"Released: {', '.join(released)}")
-        build = site_is_behind(catalog) or build
+            print(f"Released: {', '.join(released) or 'none'}")
+        build = site_is_behind(catalog) or bool(drawn) or build
     print(f"build={str(build).lower()}")
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:

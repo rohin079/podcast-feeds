@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 19.52,
+      "title": "The Silver-Winged Crow"
+    },
+    {
+      "startTime": 78.52,
+      "title": "Word Travels Fast"
+    },
+    {
+      "startTime": 126.52,
+      "title": "The Neighborhood Network"
+    },
+    {
+      "startTime": 175.52,
+      "title": "Small Favors"
+    },
+    {
+      "startTime": 224.52,
+      "title": "The Morning Parade"
+    },
+    {
+      "startTime": 276.52,
+      "title": "The First Blizzard"
+    },
+    {
+      "startTime": 327.52,
+      "title": "Into the Whiteout"
+    },
+    {
+      "startTime": 375.52,
+      "title": "Two Sharp Caws"
+    },
+    {
+      "startTime": 429.52,
+      "title": "The Relay"
+    },
+    {
+      "startTime": 481.52,
+      "title": "Under the Stone Arch"
+    },
+    {
+      "startTime": 531.52,
+      "title": "Home Through the Snow"
+    },
+    {
+      "startTime": 587.52,
+      "title": "The Next Morning"
+    }
+  ]
+}

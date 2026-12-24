@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.88,
+      "title": "Four Fifty-Nine"
+    },
+    {
+      "startTime": 73.88,
+      "title": "Life in the Quiet"
+    },
+    {
+      "startTime": 142.88,
+      "title": "The Teacup Test"
+    },
+    {
+      "startTime": 208.88,
+      "title": "The Burst Pipe"
+    },
+    {
+      "startTime": 280.88,
+      "title": "The Warden's Crank"
+    },
+    {
+      "startTime": 357.88,
+      "title": "The Blizzard Bell"
+    },
+    {
+      "startTime": 427.88,
+      "title": "Seven Fingers"
+    },
+    {
+      "startTime": 499.88,
+      "title": "Clamped Shut"
+    },
+    {
+      "startTime": 570.88,
+      "title": "Breaking the Curfew"
+    },
+    {
+      "startTime": 637.88,
+      "title": "Winter Fireworks"
+    },
+    {
+      "startTime": 718.88,
+      "title": "The Salt Bucket"
+    },
+    {
+      "startTime": 793.88,
+      "title": "Worth Thawing Out"
+    }
+  ]
+}

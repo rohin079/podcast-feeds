@@ -1,0 +1,61 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.3,
+      "title": "Toothpaste"
+    },
+    {
+      "startTime": 58.52,
+      "title": "The Ripple"
+    },
+    {
+      "startTime": 98.08,
+      "title": "The Pocket Mirror"
+    },
+    {
+      "startTime": 138.11,
+      "title": "Smooth"
+    },
+    {
+      "startTime": 185.26,
+      "title": "Eleven Thousand Edits"
+    },
+    {
+      "startTime": 222.31,
+      "title": "Clay"
+    },
+    {
+      "startTime": 259.01,
+      "title": "Two Seconds"
+    },
+    {
+      "startTime": 297.98,
+      "title": "The Envelope"
+    },
+    {
+      "startTime": 333.28,
+      "title": "Five Minutes Ahead"
+    },
+    {
+      "startTime": 370.31,
+      "title": "The Safe Version"
+    },
+    {
+      "startTime": 409.95,
+      "title": "Unedited"
+    },
+    {
+      "startTime": 450.13,
+      "title": "Five Minutes Later"
+    },
+    {
+      "startTime": 494.63,
+      "title": "Steam"
+    }
+  ]
+}

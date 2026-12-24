@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 19.14,
+      "title": "The First String"
+    },
+    {
+      "startTime": 84.14,
+      "title": "Following Them"
+    },
+    {
+      "startTime": 152.14,
+      "title": "The Good Week"
+    },
+    {
+      "startTime": 206.14,
+      "title": "Too Many"
+    },
+    {
+      "startTime": 271.14,
+      "title": "The Scissors"
+    },
+    {
+      "startTime": 330.14,
+      "title": "What Cutting Does"
+    },
+    {
+      "startTime": 386.14,
+      "title": "The Hill"
+    },
+    {
+      "startTime": 450.14,
+      "title": "Across the Street"
+    },
+    {
+      "startTime": 501.14,
+      "title": "Mrs. Bell's String"
+    },
+    {
+      "startTime": 565.14,
+      "title": "The Last Page"
+    },
+    {
+      "startTime": 624.14,
+      "title": "The Oldest String"
+    },
+    {
+      "startTime": 680.14,
+      "title": "Eight in the Morning"
+    }
+  ]
+}

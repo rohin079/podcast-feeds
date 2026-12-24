@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 20.62,
+      "title": "The Return Tag"
+    },
+    {
+      "startTime": 85.62,
+      "title": "Testing the Window"
+    },
+    {
+      "startTime": 152.62,
+      "title": "The Zero-Regret Life"
+    },
+    {
+      "startTime": 210.62,
+      "title": "The Hidden Clause"
+    },
+    {
+      "startTime": 274.62,
+      "title": "Friday at Halmeoni's"
+    },
+    {
+      "startTime": 331.62,
+      "title": "The Reflex"
+    },
+    {
+      "startTime": 391.62,
+      "title": "The Missing Question"
+    },
+    {
+      "startTime": 452.62,
+      "title": "The Cost of a Clean Slate"
+    },
+    {
+      "startTime": 506.62,
+      "title": "No Rewind"
+    },
+    {
+      "startTime": 558.62,
+      "title": "Staying in the Room"
+    },
+    {
+      "startTime": 614.62,
+      "title": "Final Sale"
+    },
+    {
+      "startTime": 666.62,
+      "title": "Living Without a Receipt"
+    }
+  ]
+}

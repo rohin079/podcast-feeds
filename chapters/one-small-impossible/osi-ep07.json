@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.83,
+      "title": "The Ten-Second Snap"
+    },
+    {
+      "startTime": 71.83,
+      "title": "Testing the Clock"
+    },
+    {
+      "startTime": 117.83,
+      "title": "Never Out of Words"
+    },
+    {
+      "startTime": 163.83,
+      "title": "The Corner Office"
+    },
+    {
+      "startTime": 214.83,
+      "title": "Rehearsed Charm"
+    },
+    {
+      "startTime": 268.83,
+      "title": "The Polished Mask"
+    },
+    {
+      "startTime": 317.83,
+      "title": "Alone in the Quiet"
+    },
+    {
+      "startTime": 366.83,
+      "title": "One Second Too Late"
+    },
+    {
+      "startTime": 427.83,
+      "title": "What He Saw"
+    },
+    {
+      "startTime": 473.83,
+      "title": "Without a Script"
+    },
+    {
+      "startTime": 528.83,
+      "title": "Unpaused"
+    },
+    {
+      "startTime": 581.83,
+      "title": "In Real Time"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 19.13,
+      "title": "The Three Dots"
+    },
+    {
+      "startTime": 77.13,
+      "title": "The Work Chat"
+    },
+    {
+      "startTime": 130.13,
+      "title": "Unfiltered Dates"
+    },
+    {
+      "startTime": 183.13,
+      "title": "Everyone Edits"
+    },
+    {
+      "startTime": 228.13,
+      "title": "Too Loud to Mute"
+    },
+    {
+      "startTime": 266.13,
+      "title": "Sunday at Nine"
+    },
+    {
+      "startTime": 312.13,
+      "title": "What She Erased"
+    },
+    {
+      "startTime": 362.13,
+      "title": "Every Sunday Night"
+    },
+    {
+      "startTime": 413.13,
+      "title": "Your Own Draft"
+    },
+    {
+      "startTime": 463.13,
+      "title": "Driving Across Town"
+    },
+    {
+      "startTime": 508.13,
+      "title": "No Backspace"
+    },
+    {
+      "startTime": 557.13,
+      "title": "Sending It Live"
+    }
+  ]
+}

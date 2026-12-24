@@ -1,4 +1,4 @@
-"""Build the public podcast site: RSS feeds, audio, covers and chapters for every episode that is due."""
+"""Build the public podcast site: RSS feeds, audio, covers and chapters for every released episode."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import shutil
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 from rss_builder import FeedEpisodeItem, write_rss_feed
@@ -42,12 +42,12 @@ def transcript_text(vtt: Path) -> str:
     return "".join(f"<p>{c.strip().split(chr(10), 1)[1]}</p>" for c in cues if "-->" in c)
 
 
-def build_show(catalog: dict, now: datetime) -> str:
+def build_show(catalog: dict) -> str:
     show, slug = catalog["show"], catalog["show"]["slug"]
     out = SITE / slug
     out.mkdir(parents=True)
     shutil.copyfile(ROOT / "art" / slug / "show.jpg", out / "cover.jpg")
-    due = [e for e in catalog["episodes"] if datetime.fromisoformat(e["publish_at"]) <= now]
+    due = [e for e in catalog["episodes"] if e["publish_at"]]
     items, rows = [], []
     for ep in due:
         rid = ep["id"]
@@ -81,8 +81,7 @@ def build_show(catalog: dict, now: datetime) -> str:
 
 def main() -> int:
     shutil.rmtree(SITE, ignore_errors=True)
-    now = datetime.now(timezone.utc)
-    links = [build_show(json.loads(p.read_text(encoding="utf-8")), now) for p in sorted((ROOT / "catalog").glob("*.json"))]
+    links = [build_show(json.loads(p.read_text(encoding="utf-8"))) for p in sorted((ROOT / "catalog").glob("*.json"))]
     (SITE / "index.html").write_text(
         PAGE.format(title="Podcasts", body=f"<h1>Podcasts</h1><ul>{''.join(links)}</ul>"), encoding="utf-8")
     total = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file())

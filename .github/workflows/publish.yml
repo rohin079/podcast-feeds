@@ -4,13 +4,14 @@ on:
   push:
     branches: [main]
   schedule:
-    # Second run is a backup: GitHub can delay or drop scheduled runs.
-    - cron: "17 10 * * *"
-    - cron: "43 14 * * *"
+    # Videos go public at 9 AM US Eastern (13:00 or 14:00 UTC). GitHub can delay or drop scheduled
+    # runs, so check several times just after, then every two hours.
+    - cron: "2,7,12,22,37,52 13,14 * * *"
+    - cron: "27 */2 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -25,9 +26,23 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - run: python3 build_site.py
-      - uses: actions/upload-pages-artifact@v5
+        with:
+          ref: main
+      - id: release
+        run: python3 release.py
+      - name: Save release times
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Release episodes now public on YouTube"
+          git push
+      - if: steps.release.outputs.build == 'true' || github.event_name != 'schedule'
+        run: python3 build_site.py
+      - if: steps.release.outputs.build == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
+        if: steps.release.outputs.build == 'true' || github.event_name != 'schedule'
         uses: actions/deploy-pages@v5

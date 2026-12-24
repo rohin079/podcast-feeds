@@ -91,17 +91,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          title="A podcast episode needs a look"
-          # One open notice is enough: the check runs every two hours.
-          [ -n "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ] && exit 0
-          {
-            echo "@$GITHUB_REPOSITORY_OWNER the last lines of [this run]($RUN_URL):"
-            echo
-            echo '```'
-            tail -n 20 "$RUNNER_TEMP/run.log" 2>/dev/null || echo "It stopped before the check started."
-            echo '```'
-            echo "It tries again every two hours. Close this once it is sorted."
-          } > "$RUNNER_TEMP/notice.md"
-          gh issue create --title "$title" --body-file "$RUNNER_TEMP/notice.md" --assignee "$GITHUB_REPOSITORY_OWNER"
+        run: sh feeds/notify.sh "$RUNNER_TEMP/run.log"

@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 17.74,
+      "title": "The Job"
+    },
+    {
+      "startTime": 114.74,
+      "title": "The Crew"
+    },
+    {
+      "startTime": 240.74,
+      "title": "The Getaway"
+    },
+    {
+      "startTime": 289.74,
+      "title": "The Alarm"
+    },
+    {
+      "startTime": 435.74,
+      "title": "The Victim"
+    }
+  ]
+}

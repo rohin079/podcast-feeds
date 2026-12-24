@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.79,
+      "title": "The First Door"
+    },
+    {
+      "startTime": 64.79,
+      "title": "Why You Wanted It"
+    },
+    {
+      "startTime": 159.79,
+      "title": "One Warm Room"
+    },
+    {
+      "startTime": 327.79,
+      "title": "The Part That Is Yours"
+    },
+    {
+      "startTime": 439.79,
+      "title": "Somebody Knocks"
+    },
+    {
+      "startTime": 559.79,
+      "title": "The Last Door"
+    }
+  ]
+}

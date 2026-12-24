@@ -1,0 +1,47 @@
+{
+  "episodes": [
+    {
+      "id": "osi-ep05",
+      "number": 1,
+      "guid": "urn:podcast-feeds-studio:one-small-impossible:osi-ep05",
+      "title": "What If Your Elevator Had a Floor Nobody Else Could See?",
+      "publish_at": "2026-12-24T08:39:28+00:00",
+      "duration_sec": 690.26,
+      "bytes": 11124304,
+      "description": "Your new Chicago apartment building only has six floors. Then one rainy Tuesday night, a seventh brass button lights up at the top of the elevator panel—and nobody else can see it. Behind those doors sits a quiet sunlit room shared by two strangers from elevators across the city. You never trade phone numbers. Then an orange demolition notice appears on your lobby door.\n\nAI Disclosure: Both the fictional story and narration in this episode are AI-generated.\n\nCHAPTERS\n00:00 Intro\n00:18 Button Seven\n01:03 Floor Seven\n02:02 Sticky Notes\n02:53 Three Doors\n03:44 No Signal\n04:31 Three Takeout Boxes\n05:14 The Orange Notice\n06:03 Out of Order\n06:45 Five Minutes\n07:35 The Last Ride\n08:20 Booth by the Window\n09:15 Saturday at Ten\n10:19 Someone New\n\nMUSIC CREDITS\nMusic: 'Deep Space' by Jason Shaw on AudionautiX.com (CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/)\nMusic: 'Running Waters' by Jason Shaw on AudionautiX.com (CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "id": "osi-ep02",
+      "number": 2,
+      "guid": "urn:podcast-feeds-studio:one-small-impossible:osi-ep02",
+      "title": "What If Your Coat Pocket Knew What You'd Need Today?",
+      "publish_at": "2026-12-24T08:40:28+00:00",
+      "duration_sec": 494.29,
+      "bytes": 8003034,
+      "description": "You buy a secondhand coat for eleven dollars. Every morning there's one small thing in the pocket, and by midnight, you're going to need it. A button. A dog biscuit. A battery. It's never wrong. Then one morning, the pocket is empty.\n\nAI Disclosure: Both the fictional story and narration in this episode are AI-generated.\n\nCHAPTERS\n00:00 Intro\n00:18 The Button\n00:49 One Thing a Day\n01:31 The Man Across the Hall\n02:12 Getting Good at It\n02:53 The Inhaler\n03:42 Just in Case\n04:40 Nothing\n05:21 The Heater\n05:50 Quarter Past Three\n06:48 Four Coats\n07:34 Day 302\n\nMUSIC CREDITS\nMusic: 'Deep Space' by Jason Shaw on AudionautiX.com (CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/)\nMusic: 'Running Waters' by Jason Shaw on AudionautiX.com (CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "id": "osi-ep03",
+      "number": 3,
+      "guid": "urn:podcast-feeds-studio:one-small-impossible:osi-ep03",
+      "title": "What If People Glowed the Last Time You'd Ever See Them?",
+      "publish_at": "2026-12-26T10:00:00+00:00",
+      "duration_sec": 495.15,
+      "bytes": 7982103,
+      "description": "People glow gold the last time you're ever going to see them. Nobody else can see it, and it never tells you why. Mostly it's nothing: the ice cream man, a landlord, an ex. Then one ordinary Sunday, your dad comes out onto the step to wave goodbye. And he's glowing.\n\nAI Disclosure: Both the fictional story and narration in this episode are AI-generated.\n\nCHAPTERS\n00:00 Intro\n00:18 The Ice Cream Man\n00:48 Last Time\n01:20 The Good Toaster\n02:02 The Hospital\n02:43 Eleven Stops\n03:28 Sunday\n04:06 Don't Look Away\n05:00 Thursday\n05:42 The Drawing\n06:16 The Middle\n06:48 Everything There Is to See\n07:24 Nine Years\n\nMUSIC CREDITS\nMusic: 'Deep Space' by Jason Shaw on AudionautiX.com (CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/)\nMusic: 'Running Waters' by Jason Shaw on AudionautiX.com (CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/)"
+    }
+  ],
+  "show": {
+    "slug": "one-small-impossible",
+    "title": "One Small Impossible",
+    "subtitle": "Short speculative stories where one quiet rule of the world changes.",
+    "author": "One Small Impossible",
+    "owner_name": "Rohin",
+    "language": "en-us",
+    "explicit": false,
+    "podcast_type": "episodic",
+    "itunes_category": "Fiction",
+    "itunes_subcategory": "Science Fiction",
+    "show_description": "Intimate, second-person speculative fiction where one small, impossible rule bends ordinary life — and reveals what people actually value.\n\nAI Disclosure: All stories and narration on One Small Impossible are AI-generated."
+  }
+}

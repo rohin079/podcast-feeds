@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 19.3,
+      "title": "Nine Days After"
+    },
+    {
+      "startTime": 188.3,
+      "title": "One Name"
+    },
+    {
+      "startTime": 243.3,
+      "title": "The Promise"
+    },
+    {
+      "startTime": 293.3,
+      "title": "Twice as Much"
+    },
+    {
+      "startTime": 449.94,
+      "title": "The Recipe Tin"
+    },
+    {
+      "startTime": 512.94,
+      "title": "The Empty House"
+    }
+  ]
+}

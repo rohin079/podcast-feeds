@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 17.45,
+      "title": "The Blank Line"
+    },
+    {
+      "startTime": 125.91,
+      "title": "Page Fourteen"
+    },
+    {
+      "startTime": 180.97,
+      "title": "The Wrong Suspect"
+    },
+    {
+      "startTime": 238.45,
+      "title": "Basement Payroll"
+    },
+    {
+      "startTime": 294.14,
+      "title": "What One Line Holds"
+    },
+    {
+      "startTime": 398.34,
+      "title": "Room 214"
+    },
+    {
+      "startTime": 504.71,
+      "title": "The Friday Staff Room"
+    }
+  ]
+}

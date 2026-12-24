@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 17.46,
+      "title": "Across the Street"
+    },
+    {
+      "startTime": 120.69,
+      "title": "The Monthly Payment Trap"
+    },
+    {
+      "startTime": 173.48,
+      "title": "Tuesday at 11 PM"
+    },
+    {
+      "startTime": 340.83,
+      "title": "Driveway vs. Ledger"
+    },
+    {
+      "startTime": 394.13,
+      "title": "Not Everyone Is Faking It"
+    },
+    {
+      "startTime": 508.64,
+      "title": "What You Actually Own"
+    }
+  ]
+}

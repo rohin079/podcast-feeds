@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.06,
+      "title": "The Desk"
+    },
+    {
+      "startTime": 181.06,
+      "title": "The Man Who Did Quit"
+    },
+    {
+      "startTime": 286.06,
+      "title": "The Green Notebook"
+    },
+    {
+      "startTime": 443.06,
+      "title": "Page Three"
+    },
+    {
+      "startTime": 554.06,
+      "title": "The Envelope"
+    }
+  ]
+}

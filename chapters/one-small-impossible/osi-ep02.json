@@ -1,0 +1,53 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 17.92,
+      "title": "The Button"
+    },
+    {
+      "startTime": 49.33,
+      "title": "One Thing a Day"
+    },
+    {
+      "startTime": 91.38,
+      "title": "The Man Across the Hall"
+    },
+    {
+      "startTime": 131.95,
+      "title": "Getting Good at It"
+    },
+    {
+      "startTime": 172.58,
+      "title": "The Inhaler"
+    },
+    {
+      "startTime": 222.14,
+      "title": "Just in Case"
+    },
+    {
+      "startTime": 279.79,
+      "title": "Nothing"
+    },
+    {
+      "startTime": 321.01,
+      "title": "The Heater"
+    },
+    {
+      "startTime": 349.85,
+      "title": "Quarter Past Three"
+    },
+    {
+      "startTime": 408.49,
+      "title": "Four Coats"
+    },
+    {
+      "startTime": 454.05,
+      "title": "Day 302"
+    }
+  ]
+}

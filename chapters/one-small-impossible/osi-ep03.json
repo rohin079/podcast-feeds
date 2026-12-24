@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 17.96,
+      "title": "The Ice Cream Man"
+    },
+    {
+      "startTime": 48.23,
+      "title": "Last Time"
+    },
+    {
+      "startTime": 79.69,
+      "title": "The Good Toaster"
+    },
+    {
+      "startTime": 122.07,
+      "title": "The Hospital"
+    },
+    {
+      "startTime": 162.67,
+      "title": "Eleven Stops"
+    },
+    {
+      "startTime": 208.24,
+      "title": "Sunday"
+    },
+    {
+      "startTime": 246.35,
+      "title": "Don't Look Away"
+    },
+    {
+      "startTime": 299.95,
+      "title": "Thursday"
+    },
+    {
+      "startTime": 341.82,
+      "title": "The Drawing"
+    },
+    {
+      "startTime": 375.74,
+      "title": "The Middle"
+    },
+    {
+      "startTime": 408.02,
+      "title": "Everything There Is to See"
+    },
+    {
+      "startTime": 444.13,
+      "title": "Nine Years"
+    }
+  ]
+}

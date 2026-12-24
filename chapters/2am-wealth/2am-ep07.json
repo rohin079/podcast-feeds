@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 17.84,
+      "title": "The Roof"
+    },
+    {
+      "startTime": 124.84,
+      "title": "What a Month Costs"
+    },
+    {
+      "startTime": 236.84,
+      "title": "The Rehearsal"
+    },
+    {
+      "startTime": 339.84,
+      "title": "Sixty-Two or Sixty-Seven"
+    },
+    {
+      "startTime": 405.84,
+      "title": "The Ask"
+    },
+    {
+      "startTime": 565.55,
+      "title": "Counting Winters"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.38,
+      "title": "Nine O'Clock"
+    },
+    {
+      "startTime": 165.38,
+      "title": "Lunch With Winnie"
+    },
+    {
+      "startTime": 264.38,
+      "title": "One O'Clock"
+    },
+    {
+      "startTime": 374.29,
+      "title": "Three O'Clock"
+    },
+    {
+      "startTime": 495.29,
+      "title": "Five O'Clock"
+    },
+    {
+      "startTime": 589.29,
+      "title": "Two Springs Later"
+    }
+  ]
+}

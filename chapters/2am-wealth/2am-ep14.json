@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 19.1,
+      "title": "One Taco"
+    },
+    {
+      "startTime": 71.1,
+      "title": "The Morning He Split in Two"
+    },
+    {
+      "startTime": 279.1,
+      "title": "Three Raises"
+    },
+    {
+      "startTime": 375.1,
+      "title": "Six Minutes on a Monday"
+    },
+    {
+      "startTime": 486.1,
+      "title": "Two Theos on a Curb"
+    }
+  ]
+}

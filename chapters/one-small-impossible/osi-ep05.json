@@ -1,0 +1,61 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.48,
+      "title": "Button Seven"
+    },
+    {
+      "startTime": 63.48,
+      "title": "Floor Seven"
+    },
+    {
+      "startTime": 122.48,
+      "title": "Sticky Notes"
+    },
+    {
+      "startTime": 173.48,
+      "title": "Three Doors"
+    },
+    {
+      "startTime": 224.48,
+      "title": "No Signal"
+    },
+    {
+      "startTime": 271.48,
+      "title": "Three Takeout Boxes"
+    },
+    {
+      "startTime": 314.48,
+      "title": "The Orange Notice"
+    },
+    {
+      "startTime": 363.48,
+      "title": "Out of Order"
+    },
+    {
+      "startTime": 405.48,
+      "title": "Five Minutes"
+    },
+    {
+      "startTime": 455.48,
+      "title": "The Last Ride"
+    },
+    {
+      "startTime": 500.48,
+      "title": "Booth by the Window"
+    },
+    {
+      "startTime": 555.48,
+      "title": "Saturday at Ten"
+    },
+    {
+      "startTime": 619.48,
+      "title": "Someone New"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.02,
+      "title": "The Check"
+    },
+    {
+      "startTime": 117.02,
+      "title": "The Alarm in Bed Nine"
+    },
+    {
+      "startTime": 212.02,
+      "title": "I Know This Dark"
+    },
+    {
+      "startTime": 327.02,
+      "title": "The Test"
+    },
+    {
+      "startTime": 377.02,
+      "title": "The Fault"
+    },
+    {
+      "startTime": 482.02,
+      "title": "Set It for Who You Are Now"
+    }
+  ]
+}

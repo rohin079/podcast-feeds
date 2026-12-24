@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 17.63,
+      "title": "The Pen"
+    },
+    {
+      "startTime": 135.63,
+      "title": "Just a Formality"
+    },
+    {
+      "startTime": 249.63,
+      "title": "If You Say Yes"
+    },
+    {
+      "startTime": 397.63,
+      "title": "Back at the Table"
+    },
+    {
+      "startTime": 492.63,
+      "title": "Two Years"
+    },
+    {
+      "startTime": 600.63,
+      "title": "Your Name Is Not on It"
+    }
+  ]
+}

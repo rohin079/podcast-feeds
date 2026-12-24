@@ -1,0 +1,84 @@
+"""Build the public podcast site: RSS feeds, audio, covers and chapters for every episode that is due."""
+
+from __future__ import annotations
+
+import html
+import json
+import shutil
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+from rss_builder import FeedEpisodeItem, write_rss_feed
+
+ROOT = Path(__file__).resolve().parent
+SITE = ROOT / "site"
+BASE_URL = "https://rohin079.github.io/podcast-feeds"
+AUDIO_URL = "https://github.com/rohin079/podcast-feeds/releases/download"
+PAGES_LIMIT_BYTES = 1_000_000_000
+
+PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><style>body{{font:16px/1.5 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;
+background:#14161c;color:#eee}}a{{color:#f4b942}}img{{width:100%;max-width:16rem;border-radius:12px}}
+audio{{width:100%}}li{{margin:1rem 0}}ul{{list-style:none;padding:0}}</style></head><body>{body}</body></html>
+"""
+
+
+def fetch_audio(show: str, ep: dict, dest: Path) -> None:
+    # Releases serve MP3s as application/octet-stream, so Pages re-serves them as audio/mpeg.
+    with urllib.request.urlopen(f"{AUDIO_URL}/{show}/{ep['id']}.mp3", timeout=120) as r, dest.open("wb") as f:
+        shutil.copyfileobj(r, f)
+    if dest.stat().st_size != ep["bytes"]:
+        raise SystemExit(f"{ep['id']}: downloaded {dest.stat().st_size} bytes, catalog says {ep['bytes']}")
+
+
+def build_show(catalog: dict, now: datetime) -> str:
+    show, slug = catalog["show"], catalog["show"]["slug"]
+    out = SITE / slug
+    out.mkdir(parents=True)
+    shutil.copyfile(ROOT / "art" / slug / "show.jpg", out / "cover.jpg")
+    due = [e for e in catalog["episodes"] if datetime.fromisoformat(e["publish_at"]) <= now]
+    items, rows = [], []
+    for ep in due:
+        rid = ep["id"]
+        fetch_audio(slug, ep, out / f"{rid}.mp3")
+        shutil.copyfile(ROOT / "art" / slug / f"{rid}.jpg", out / f"{rid}.jpg")
+        shutil.copyfile(ROOT / "chapters" / slug / f"{rid}.json", out / f"{rid}-chapters.json")
+        items.append(FeedEpisodeItem(
+            release_id=rid, guid=ep["guid"], episode_number=ep["number"], title=ep["title"],
+            description=ep["description"], enclosure_url=f"{BASE_URL}/{slug}/{rid}.mp3",
+            enclosure_length=ep["bytes"], duration_sec=ep["duration_sec"],
+            pub_date=datetime.fromisoformat(ep["publish_at"]),
+            chapters_url=f"{BASE_URL}/{slug}/{rid}-chapters.json", image_url=f"{BASE_URL}/{slug}/{rid}.jpg",
+        ))
+        rows.append(f"<li><strong>{html.escape(ep['title'])}</strong>"
+                    f"<br><audio controls preload=none src='{rid}.mp3'></audio></li>")
+    _, errors = write_rss_feed({**show, "site_url": f"{BASE_URL}/{slug}/"}, items, out / "feed.xml",
+                               feed_url=f"{BASE_URL}/{slug}/feed.xml", cover_url=f"{BASE_URL}/{slug}/cover.jpg")
+    if errors:
+        raise SystemExit(f"{slug}: invalid feed: {errors}")
+    about = html.escape(show["show_description"]).replace("\n", "<br>")
+    (out / "index.html").write_text(PAGE.format(title=html.escape(show["title"]), body=(
+        f"<img src='cover.jpg' alt=''><h1>{html.escape(show['title'])}</h1><p>{about}</p>"
+        f"<p><a href='feed.xml'>RSS feed</a></p><ul>{''.join(reversed(rows))}</ul>")), encoding="utf-8")
+    print(f"{slug}: {len(due)} of {len(catalog['episodes'])} episodes live")
+    return f"<li><a href='{slug}/'>{html.escape(show['title'])}</a><br>{html.escape(show['subtitle'])}</li>"
+
+
+def main() -> int:
+    shutil.rmtree(SITE, ignore_errors=True)
+    now = datetime.now(timezone.utc)
+    links = [build_show(json.loads(p.read_text(encoding="utf-8")), now) for p in sorted((ROOT / "catalog").glob("*.json"))]
+    (SITE / "index.html").write_text(
+        PAGE.format(title="Podcasts", body=f"<h1>Podcasts</h1><ul>{''.join(links)}</ul>"), encoding="utf-8")
+    total = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file())
+    print(f"Site size: {total / 1e6:.0f} MB")
+    if total > PAGES_LIMIT_BYTES:
+        raise SystemExit("Site is over the 1 GB GitHub Pages limit; move the audio to another host.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

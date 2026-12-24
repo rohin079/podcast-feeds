@@ -1,2 +1,13 @@
-# podcast-feeds
-Public podcast feeds for 2AM Wealth and One Small Impossible
+# Podcast feeds
+
+Public RSS feeds for two podcasts. Stories and narration are AI-generated.
+
+- 2AM Wealth: https://rohin079.github.io/podcast-feeds/2am-wealth/feed.xml
+- One Small Impossible: https://rohin079.github.io/podcast-feeds/one-small-impossible/feed.xml
+
+`catalog/` lists every episode with its publish date. A daily GitHub Actions run (`.github/workflows/publish.yml`)
+runs `build_site.py`, which adds the episodes that are due and deploys the site to GitHub Pages. MP3s are stored on
+this repo's Releases.
+
+Run locally: `python3 build_site.py`, then `python3 -m http.server -d site 8765`.
+Episode files and the catalog are written by a separate private production repo; don't edit them by hand.

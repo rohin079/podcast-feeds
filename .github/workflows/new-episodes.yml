@@ -87,7 +87,7 @@ jobs:
           exit $status
 
       - name: Tell Rohin
-        if: failure()
+        if: failure() && !inputs.trial
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

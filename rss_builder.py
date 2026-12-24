@@ -29,6 +29,7 @@ class FeedEpisodeItem:
     pub_date: datetime
     chapters_url: str | None = None
     image_url: str | None = None
+    transcript_url: str | None = None
 
 
 def format_itunes_duration(seconds: float) -> str:
@@ -115,6 +116,8 @@ def build_rss_xml(
                 f"{{{PODCAST_NS}}}chapters",
                 {"url": ep.chapters_url, "type": "application/json+chapters"},
             )
+        if ep.transcript_url:
+            ET.SubElement(item, f"{{{PODCAST_NS}}}transcript", {"url": ep.transcript_url, "type": "text/vtt"})
         ep_ai = ET.SubElement(item, f"{{{PODCAST_NS}}}txt", {"purpose": "ai-content"})
         ep_ai.text = "true"
 

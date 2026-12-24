@@ -24,7 +24,7 @@ PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><style>body{{font:16px/1.5 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;
 background:#14161c;color:#eee}}a{{color:#f4b942}}img{{width:100%;max-width:16rem;border-radius:12px}}
-audio{{width:100%}}li{{margin:1rem 0}}ul{{list-style:none;padding:0}}</style></head><body>{body}</body></html>
+audio{{width:100%}}summary{{cursor:pointer;color:#f4b942}}li{{margin:1rem 0}}ul{{list-style:none;padding:0}}</style></head><body>{body}</body></html>
 """
 
 
@@ -34,6 +34,12 @@ def fetch_audio(show: str, ep: dict, dest: Path) -> None:
         shutil.copyfileobj(r, f)
     if dest.stat().st_size != ep["bytes"]:
         raise SystemExit(f"{ep['id']}: downloaded {dest.stat().st_size} bytes, catalog says {ep['bytes']}")
+
+
+def transcript_text(vtt: Path) -> str:
+    """The spoken text of a WebVTT file, already HTML-escaped by the format."""
+    cues = vtt.read_text(encoding="utf-8").split("\n\n")[1:]
+    return "".join(f"<p>{c.strip().split(chr(10), 1)[1]}</p>" for c in cues if "-->" in c)
 
 
 def build_show(catalog: dict, now: datetime) -> str:
@@ -48,15 +54,19 @@ def build_show(catalog: dict, now: datetime) -> str:
         fetch_audio(slug, ep, out / f"{rid}.mp3")
         shutil.copyfile(ROOT / "art" / slug / f"{rid}.jpg", out / f"{rid}.jpg")
         shutil.copyfile(ROOT / "chapters" / slug / f"{rid}.json", out / f"{rid}-chapters.json")
+        shutil.copyfile(ROOT / "transcripts" / slug / f"{rid}.vtt", out / f"{rid}.vtt")
         items.append(FeedEpisodeItem(
             release_id=rid, guid=ep["guid"], episode_number=ep["number"], title=ep["title"],
             description=ep["description"], enclosure_url=f"{OP3_PREFIX}{BASE_URL.removeprefix('https://')}/{slug}/{rid}.mp3",
             enclosure_length=ep["bytes"], duration_sec=ep["duration_sec"],
             pub_date=datetime.fromisoformat(ep["publish_at"]),
             chapters_url=f"{BASE_URL}/{slug}/{rid}-chapters.json", image_url=f"{BASE_URL}/{slug}/{rid}.jpg",
+            transcript_url=f"{BASE_URL}/{slug}/{rid}.vtt",
         ))
-        rows.append(f"<li><strong>{html.escape(ep['title'])}</strong>"
-                    f"<br><audio controls preload=none src='{rid}.mp3'></audio></li>")
+        rows.append(f"<li id='{rid}'><strong>{ep['number']}. {html.escape(ep['title'])}</strong>"
+                    f"<br><audio controls preload=none src='{rid}.mp3'></audio>"
+                    f"<details><summary>Read the transcript</summary>{transcript_text(out / f'{rid}.vtt')}"
+                    f"<p><a href='{rid}.vtt'>Transcript file with timings</a></p></details></li>")
     _, errors = write_rss_feed({**show, "site_url": f"{BASE_URL}/{slug}/"}, items, out / "feed.xml",
                                feed_url=f"{BASE_URL}/{slug}/feed.xml", cover_url=f"{BASE_URL}/{slug}/cover.jpg")
     if errors:

@@ -9,5 +9,7 @@ Public RSS feeds for two podcasts. Stories and narration are AI-generated.
 runs `build_site.py`, which adds the episodes that are due and deploys the site to GitHub Pages. MP3s are stored on
 this repo's Releases.
 
+Downloads are counted by [OP3](https://op3.dev/), which redirects to the audio file and publishes the counts openly.
+
 Run locally: `python3 build_site.py`, then `python3 -m http.server -d site 8765`.
 Episode files and the catalog are written by a separate private production repo; don't edit them by hand.

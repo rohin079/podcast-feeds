@@ -17,6 +17,8 @@ SITE = ROOT / "site"
 BASE_URL = "https://rohin079.github.io/podcast-feeds"
 AUDIO_URL = "https://github.com/rohin079/podcast-feeds/releases/download"
 PAGES_LIMIT_BYTES = 1_000_000_000
+# OP3 counts downloads and publishes them openly: https://op3.dev/terms
+OP3_PREFIX = "https://op3.dev/e/"
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -48,7 +50,7 @@ def build_show(catalog: dict, now: datetime) -> str:
         shutil.copyfile(ROOT / "chapters" / slug / f"{rid}.json", out / f"{rid}-chapters.json")
         items.append(FeedEpisodeItem(
             release_id=rid, guid=ep["guid"], episode_number=ep["number"], title=ep["title"],
-            description=ep["description"], enclosure_url=f"{BASE_URL}/{slug}/{rid}.mp3",
+            description=ep["description"], enclosure_url=f"{OP3_PREFIX}{BASE_URL.removeprefix('https://')}/{slug}/{rid}.mp3",
             enclosure_length=ep["bytes"], duration_sec=ep["duration_sec"],
             pub_date=datetime.fromisoformat(ep["publish_at"]),
             chapters_url=f"{BASE_URL}/{slug}/{rid}-chapters.json", image_url=f"{BASE_URL}/{slug}/{rid}.jpg",

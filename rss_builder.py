@@ -80,6 +80,9 @@ def build_rss_xml(
     if show_cfg.get("itunes_subcategory"):
         ET.SubElement(cat, f"{{{ITUNES_NS}}}category", {"text": show_cfg["itunes_subcategory"]})
 
+    if show_cfg.get("podcast_guid"):
+        ET.SubElement(channel, f"{{{PODCAST_NS}}}guid").text = show_cfg["podcast_guid"]
+
     # Podcasting 2.0 machine-readable AI disclosure tag
     ai_tag = ET.SubElement(channel, f"{{{PODCAST_NS}}}txt", {"purpose": "ai-content"})
     ai_tag.text = "true"

@@ -7,7 +7,7 @@ on:
     # Videos go public at 9 AM US Eastern (13:00 or 14:00 UTC). GitHub can delay or drop scheduled
     # runs, so check several times just after, then every two hours.
     - cron: "2,7,12,22,37,52 13,14 * * *"
-    - cron: "27 */2 * * *"
+    - cron: "28 */2 * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 5.83,
+      "title": "The Page"
+    },
+    {
+      "startTime": 155.93,
+      "title": "The Discount"
+    },
+    {
+      "startTime": 323.53,
+      "title": "The Third Name"
+    },
+    {
+      "startTime": 415.0,
+      "title": "Two Feet"
+    },
+    {
+      "startTime": 535.97,
+      "title": "The Closing"
+    }
+  ]
+}

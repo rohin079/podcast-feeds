@@ -46,7 +46,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /pipeline/speech.py
-            /pipeline/stickman/stories/*.py
+            /pipeline/*/stories/*.py
             /episodes/*/episode.json
             /public/episodes/*/scene_01_hook.png
             /pilots/what-if/episodes/*.json

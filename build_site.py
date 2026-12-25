@@ -48,6 +48,8 @@ def build_show(catalog: dict) -> str:
     out.mkdir(parents=True)
     shutil.copyfile(ROOT / "art" / slug / "show.jpg", out / "cover.jpg")
     due = [e for e in catalog["episodes"] if e["publish_at"]]
+    # The show GUID in the prefix lets OP3 tie downloads to the show.
+    op3 = f"{OP3_PREFIX.rstrip('/')},pg={show['podcast_guid']}/"
     items, rows = [], []
     for ep in due:
         rid = ep["id"]
@@ -57,7 +59,7 @@ def build_show(catalog: dict) -> str:
         shutil.copyfile(ROOT / "transcripts" / slug / f"{rid}.vtt", out / f"{rid}.vtt")
         items.append(FeedEpisodeItem(
             release_id=rid, guid=ep["guid"], episode_number=ep["number"], title=ep["title"],
-            description=ep["description"], enclosure_url=f"{OP3_PREFIX}{BASE_URL.removeprefix('https://')}/{slug}/{rid}.mp3",
+            description=ep["description"], enclosure_url=f"{op3}{BASE_URL.removeprefix('https://')}/{slug}/{rid}.mp3",
             enclosure_length=ep["bytes"], duration_sec=ep["duration_sec"],
             pub_date=datetime.fromisoformat(ep["publish_at"]),
             chapters_url=f"{BASE_URL}/{slug}/{rid}-chapters.json", image_url=f"{BASE_URL}/{slug}/{rid}.jpg",

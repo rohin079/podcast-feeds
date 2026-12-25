@@ -65,7 +65,7 @@ def build_show(catalog: dict) -> str:
             chapters_url=f"{BASE_URL}/{slug}/{rid}-chapters.json", image_url=f"{BASE_URL}/{slug}/{rid}.jpg",
             transcript_url=f"{BASE_URL}/{slug}/{rid}.vtt",
         ))
-        rows.append(f"<li id='{rid}'><strong>{ep['number']}. {html.escape(ep['title'])}</strong>"
+        rows.append(f"<li id='{rid}'><strong>{f"{ep['number']}. " if ep['number'] else ''}{html.escape(ep['title'])}</strong>"
                     f"<br><audio controls preload=none src='{rid}.mp3'></audio>"
                     f"<details><summary>Read the transcript</summary>{transcript_text(out / f'{rid}.vtt')}"
                     f"<p><a href='{rid}.vtt'>Transcript file with timings</a></p></details></li>")

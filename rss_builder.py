@@ -20,7 +20,7 @@ ATOM_NS = "http://www.w3.org/2005/Atom"
 class FeedEpisodeItem:
     release_id: str
     guid: str
-    episode_number: int
+    episode_number: int | None
     title: str
     description: str
     enclosure_url: str
@@ -104,7 +104,8 @@ def build_rss_xml(
             },
         )
         ET.SubElement(item, f"{{{ITUNES_NS}}}title").text = ep.title
-        ET.SubElement(item, f"{{{ITUNES_NS}}}episode").text = str(ep.episode_number)
+        if ep.episode_number is not None:
+            ET.SubElement(item, f"{{{ITUNES_NS}}}episode").text = str(ep.episode_number)
         ET.SubElement(item, f"{{{ITUNES_NS}}}episodeType").text = "full"
         ET.SubElement(item, f"{{{ITUNES_NS}}}duration").text = format_itunes_duration(ep.duration_sec)
         ET.SubElement(item, f"{{{ITUNES_NS}}}explicit").text = "true" if show_cfg.get("explicit") else "false"

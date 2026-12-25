@@ -45,7 +45,7 @@ def draw_cover(show: dict, episode: dict) -> bool:
 
 
 def release(catalog: dict, now: datetime, public: Callable[[str], bool] = is_public) -> list[str]:
-    waiting = sorted((e for e in catalog["episodes"] if not e["publish_at"]), key=lambda e: e["number"])
+    waiting = sorted((e for e in catalog["episodes"] if not e["publish_at"]), key=lambda e: e["number"] or 0)
     ready = [e for e in waiting if public(e["youtube_id"])]
     for i, e in enumerate(ready):
         # A second apart so apps keep episode order.

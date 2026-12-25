@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 5.76,
+      "title": "Six Feet Wide"
+    },
+    {
+      "startTime": 58.26,
+      "title": "Learning the Forecast"
+    },
+    {
+      "startTime": 135.33,
+      "title": "The Drought Advantage"
+    },
+    {
+      "startTime": 206.4,
+      "title": "No More Polite Masks"
+    },
+    {
+      "startTime": 285.69,
+      "title": "Trying to Feel Nothing"
+    },
+    {
+      "startTime": 357.69,
+      "title": "Santa Ana Wind"
+    },
+    {
+      "startTime": 430.96,
+      "title": "Trying to Force a Storm"
+    },
+    {
+      "startTime": 505.46,
+      "title": "The Cedar Potting Bench"
+    },
+    {
+      "startTime": 567.56,
+      "title": "The Downpour"
+    },
+    {
+      "startTime": 644.88,
+      "title": "After the Rain"
+    },
+    {
+      "startTime": 710.44,
+      "title": "Saying It Out Loud"
+    },
+    {
+      "startTime": 769.1,
+      "title": "Clear Sky"
+    }
+  ]
+}

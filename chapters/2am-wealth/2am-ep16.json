@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 5.83,
+      "title": "The Folder"
+    },
+    {
+      "startTime": 133.97,
+      "title": "The Missing Thousand"
+    },
+    {
+      "startTime": 302.13,
+      "title": "The Second Dinner"
+    },
+    {
+      "startTime": 400.96,
+      "title": "The Cap"
+    },
+    {
+      "startTime": 561.38,
+      "title": "Sunday After"
+    }
+  ]
+}

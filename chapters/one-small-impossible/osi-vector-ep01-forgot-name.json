@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.77,
+      "title": "The Wrong Cup"
+    },
+    {
+      "startTime": 47.82,
+      "title": "Testing the Rule"
+    },
+    {
+      "startTime": 81.07,
+      "title": "Becoming Forgettable"
+    },
+    {
+      "startTime": 112.56,
+      "title": "The Shrimp Platter"
+    },
+    {
+      "startTime": 143.75,
+      "title": "Funded by Strangers"
+    },
+    {
+      "startTime": 169.07,
+      "title": "The Quiet Habit"
+    },
+    {
+      "startTime": 194.34,
+      "title": "Two Terrible Seconds"
+    },
+    {
+      "startTime": 236.88,
+      "title": "Showing Up"
+    },
+    {
+      "startTime": 262.89,
+      "title": "Never Felt Richer"
+    }
+  ]
+}

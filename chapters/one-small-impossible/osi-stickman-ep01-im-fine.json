@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 18.78,
+      "title": "The First Inch"
+    },
+    {
+      "startTime": 48.54,
+      "title": "Testing the Rule"
+    },
+    {
+      "startTime": 86.5,
+      "title": "The Tally"
+    },
+    {
+      "startTime": 113.81,
+      "title": "The Boardroom"
+    },
+    {
+      "startTime": 139.95,
+      "title": "Dinner for Two"
+    },
+    {
+      "startTime": 164.42,
+      "title": "Never Sitting Down"
+    },
+    {
+      "startTime": 184.77,
+      "title": "Maya's Kitchen"
+    },
+    {
+      "startTime": 210.52,
+      "title": "Eye Level"
+    },
+    {
+      "startTime": 241.62,
+      "title": "Full Height"
+    }
+  ]
+}
